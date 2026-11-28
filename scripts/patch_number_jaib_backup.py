@@ -94,8 +94,8 @@ api = """    fun createNumberMapBackup(context: Context): String? {
                 ?: throw IllegalStateException("مسار النسخ الاحتياطية غير متاح")
             if (!tree.canWrite()) throw IllegalStateException("لا توجد صلاحية للكتابة في مسار النسخ الاحتياطية")
             val fileName = "number Jaib.txt"
-            tree.findFile(fileName)?.delete()
-            val file = tree.createFile("text/plain", fileName)
+            val file = tree.findFile(fileName)
+                ?: tree.createFile("text/plain", fileName)
                 ?: throw IllegalStateException("تعذر إنشاء ملف نسخة ربط الأرقام")
             val mappings = ContactMap.all(context)
             val text = buildString {
