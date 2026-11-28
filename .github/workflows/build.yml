@@ -39,7 +39,9 @@ jobs:
             exit 1
           fi
           echo "Project root: $PROJECT_ROOT"
+          cp "$GITHUB_WORKSPACE/scripts/patch_number_jaib_backup.py" /tmp/patch_number_jaib_backup.py
           rsync -a --delete --exclude='.git' --exclude='.github' "$PROJECT_ROOT/" "$GITHUB_WORKSPACE/"
+          python3 /tmp/patch_number_jaib_backup.py
           test -f "$GITHUB_WORKSPACE/settings.gradle" || test -f "$GITHUB_WORKSPACE/settings.gradle.kts"
 
       - name: Build APKs from extracted latest source
